@@ -1,0 +1,60 @@
+# Windows packaging. `npm run pack` makes dist/win-unpacked, `npm run dist` the installer.
+# Not done here: code signing (the project owner decides; unsigned installers show a SmartScreen warning).
+
+# Permanent identity. Windows, the notifications and later upgrades find the program by these
+# names. `appId` is repeated in src/main/app/program.js.
+appId: trivistalabs.lakshithacatering
+productName: Lakshitha Catering
+copyright: TriVista Labs
+
+directories:
+  output: dist
+  buildResources: build
+
+# Only the program itself. No tests, documents, scripts or development data.
+files:
+  - src/**/*
+  - package.json
+  - '!**/*.{md,map,ts,mts,cts}'
+  # better-sqlite3 ships its C sources and the binaries of every system.
+  - '!node_modules/better-sqlite3/{deps,src,binding.gyp}'
+  - '!node_modules/better-sqlite3/prebuilds/*'
+  - node_modules/better-sqlite3/prebuilds/win32-x64.node
+  - '!node_modules/node-addon-api'
+  # ExcelJS's streaming reader and writer. Only lib/doc/workbook.js is loaded, and it never needs
+  # them (ADR 0010). The packaged self-test builds a workbook to prove it.
+  - '!node_modules/{archiver,unzipper,tmp}/**'
+
+asar: true
+# Windows can load a native module only from a real file.
+asarUnpack:
+  - '**/*.node'
+# The Node-API binary is the same for Node and Electron (ADR 0010), so nothing is compiled.
+npmRebuild: false
+
+# Switches inside the executable that no setting or command line can turn back.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+
+win:
+  target: nsis
+  # Drawn from src/renderer/assets/app-icon.svg at each Windows size, 16 to 256 pixels.
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: true # ADR 0005
+  # Makes %ProgramData%\Lakshitha Catering and lets every Windows account on the computer use it (ADR 0005).
+  include: build/installer.nsh
+  deleteAppDataOnUninstall: false # S-10
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Lakshitha Catering
+  artifactName: Lakshitha-Catering-Setup-${version}.${ext}
+
+publish: null
