@@ -50,7 +50,7 @@ Record operator, time, action, entity, before and after values that matter, and 
 
 ## Comments
 
-Explain why, not what. Cite the rule when code looks odd without it: `// I-13: overdue units have no known return date`. Mark provisional behaviour with its ID: `// PC-20: both end dates are occupied`. Do not leave commented-out code.
+Explain why, not what. Cite the rule when code looks odd without it: `// I-13: overdue units have no known return date`. Mark provisional behaviour with its ID: `// PC-14: staff type the agreed cancellation charge`. Do not leave commented-out code.
 
 ## Dependencies
 

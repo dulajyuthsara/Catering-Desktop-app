@@ -64,3 +64,12 @@ The project owner handles Git. Do not commit, push, force-push, reset, discard o
 ## Starting or resuming work
 
 Do not rely on earlier conversations. Before substantial work, read `docs/PROJECT_STATUS.md` if it exists (it is created when development starts), the relevant architecture decisions, invariants and skill, the existing code, and the latest test results. Procedure: `docs/ai/CONTEXT_MANAGEMENT.md`. Client facts: `docs/ai/PROJECT_CONTEXT.md`.
+
+## Commands
+
+- `npm test`: unit and integration tests, each on its own temporary database. `npm run test:e2e`: Electron end-to-end tests (Playwright), with invented records only.
+- `npm run lint`: ESLint, must be clean. `npm run audit:prod`: audit of the runtime dependencies.
+- `npm run seed:dev`, then `npm run dev`: one invented year in `.dev-data`, opened with `--data-dir`. Never point either at the real data folder.
+- `npm run pack`: unpacked Windows build in `dist/`. Then run the built program with `--self-test`, which checks the native module, migration, a save, a backup, an Excel file, the page protocol and isolation. `npm run dist`: NSIS installer.
+
+A new operation is added in three places: the service, `src/main/ipc/*.ipc.js` (schema-validated), and the sorted list in `src/preload/preload.cjs`. `tests/integration/preload-contract.test.js` checks that they agree.

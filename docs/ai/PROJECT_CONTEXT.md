@@ -56,13 +56,13 @@ The questionnaire is an AcroForm PDF saved as an incremental update: the first r
 | 18 | Advance | it differs no criteria most of the time we take no advanced payment | Advance optional, no formula | |
 | 19 | Instalments | keep the record | Record every payment | |
 | 20 | Security deposit | no | No refundable deposits | |
-| 21 | Cancellation | if the customer cancel before the vegetable ordering and cooking no payment needed | Nothing payable before that point; silent on after | PC-14 |
+| 21 | Cancellation | if the customer cancel before the vegetable ordering and cooking no payment needed | Nothing payable before that point; silent on after. PC-31 (answered 2026-12-09): once equipment was sent out, a charge may be recorded even before preparation | PC-14, PC-31 |
 | 22 | Payment methods | cash, bank, cheque | Exactly three methods | |
 | 23 | Cost types | raw material, vegetables, fish, chicken,transport, staff pay, repairs, electricity, other costs | Nine starting expense categories | |
 | 24 | Link costs to events? | let it be general business cost | Expenses are not linked to events | |
 | 25 | Monthly summary enough? | that would be enough and i need accouniting records too | Income, costs, profit, receivables, plus accounting records | PC-18 |
 | 26 | Computer | windows 11 | Windows 11 | PC-25 |
-| 27 | Users | office computer 2-3 people use it | One shared computer | PC-15, PC-25 |
+| 27 | Users | office computer 2-3 people use it | One shared computer. PC-25 (answered 2026-12-09): one shared Windows account | PC-15, PC-25 |
 | 28 | Backup | every day backup needed it needs to update continuously to the cloud | Daily backup and a continuously updated cloud copy | PC-16, PC-17, PC-26 |
 | 29 | Logo and details | yes | Will be supplied; not received | PC-10, PC-11 |
 | 30 | Deadline | end of january | Target date | PC-28 |
@@ -95,16 +95,16 @@ Other fields: `client_name` = Lakshitha Catering Service; `meeting_date` = 2026/
 | C4 | PD 5 step 4: an advance is recorded for each order. Q18: usually none | Advance optional; no workflow may require it |
 | C5 | PD 9 excludes "advanced accounting" and "complex Excel reports". Q25 asks for accounting records | Ledgers, cash book, monthly summary and simple exports are in scope. Double-entry and statutory accounting are not (PC-18) |
 | C6 | PD 4 and SR 4.1: "delete" items. SR 5: protect data | Delete only records never used; archive anything referenced by history |
-| C7 | SR 4.6: losses are "added to the bill". PD 5: a bill is created early and a "final bill" issued later. Issued invoices must stay reproducible | Unresolved; provisional approach in PC-24 |
-| C8 | The setup brief calls the decision-maker the "owner". Q9 and Q12 show the respondent ("me") and the "boss" are different people | Treat override authority as unconfirmed (PC-19) |
+| C7 | SR 4.6: losses are "added to the bill". PD 5: a bill is created early and a "final bill" issued later. Issued invoices must stay reproducible | Answered 2026-12-11 ("do the suitable"): the provisional approach in PC-24 stays |
+| C8 | The setup brief calls the decision-maker the "owner". Q9 and Q12 show the respondent ("me") and the "boss" are different people | Answered 2026-12-11: the owner is the only user and does everything (PC-19). Any operator may override, with a reason |
 
 ## 6. Engineering decisions, not client statements
 
-Present these as recommendations when speaking to the client: integer-cent money, audit fields on overrides, immutable issued invoices, reversal instead of deletion, five separate status dimensions, inclusive-day availability, backup checksums and manifests.
+Present these as recommendations when speaking to the client: integer-cent money, audit fields on overrides, immutable issued invoices, reversal instead of deletion, five separate status dimensions, inclusive-day availability (a shared return and send day is allowed, PC-20), backup checksums and manifests.
 
 ## 7. Scope extensions: do not build without approval
 
-Double-entry or statutory accounting, tax/VAT, ingredient-level recipe costing (PC-09), event-linked expenses (contradicts Q24), per-day rental pricing (contradicts Q4), security deposits (contradicts Q20), late fees (contradicts Q5), multi-computer or online access, mobile app, SMS or WhatsApp, direct cloud API upload, Tamil, printed quotations (PC-29), discounts (PC-27).
+Double-entry or statutory accounting, tax/VAT, ingredient-level recipe costing (PC-09), event-linked expenses (contradicts Q24), per-day rental pricing (contradicts Q4), security deposits (contradicts Q20), late fees (contradicts Q5), multi-computer or online access, mobile app, SMS or WhatsApp, direct cloud API upload, Tamil. (In scope at the client's request: discounts, PC-27, 2026-12-10, with a percentage since 2026-12-11; equipment sets, PC-32; printed and PDF quotations, PC-29, 2026-12-11.)
 
 SR 8 notes that menu costing, accounting records, cloud backup, multi-trip dispatch and Sinhala names were **not in the earlier commercial plan**, so time and price need rechecking with the client (PC-28). They are client-requested; only the commercial terms are open.
 
@@ -123,12 +123,12 @@ SR 8 notes that menu costing, accounting records, cloud backup, multi-trip dispa
 | Risk | Why it matters here | Covered by |
 |---|---|---|
 | Overbooking from a wrong availability sum | Staff lose trust, or an event goes short | `inventory-management` |
-| Each Windows account getting its own database | 2-3 staff may have separate logins, splitting the records | PC-25 |
+| Each Windows account getting its own database | 2-3 staff may have separate logins, splitting the records. Answered: one shared account, and the machine-wide folder covers a second account too | PC-25 (closed) |
 | Documents or Desktop redirected into OneDrive | The live database would be synced and may be damaged | `backup-disaster-recovery` |
 | Restoring an old backup reissues invoice numbers | Two customers hold the same number | `invoice-generation` |
 | Power loss during a write | Money or stock half recorded | `sqlite-database` |
 | A single office computer is lost or stolen | Customer and money data lost or exposed | PC-16, PC-26 |
-| Go-live with items already out and balances unpaid | Wrong stock and receivables from day one | PC-30 |
+| Go-live with items already out and balances unpaid | Wrong stock and receivables from day one. Method approved 2026-12-09 (`GO_LIVE_CHECKLIST.md` section 6); the data is collected at go-live | PC-30 |
 
 ## 10. Required test coverage (SR 7)
 
