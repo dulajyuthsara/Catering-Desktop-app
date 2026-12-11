@@ -1,0 +1,59 @@
+# This repository is PUBLIC. Client documents, business data and secrets never go in.
+
+# Client documents (questionnaire, requirements, logo, sample bill, price lists)
+docs/client/
+
+# Databases, backups and anything generated from business data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+lakshitha-backup-*
+damaged-records-*
+Old records set aside*/
+*.partial
+*.part
+installation.json
+synced-folder.json
+/data/
+/.dev-data/
+/backups/
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.pdf
+*.zip
+*.bak
+
+# Logs and test output
+*.log
+logs/
+/test-results/
+/playwright-report/
+/coverage/
+/.artifacts/
+
+# Dependencies and build output
+node_modules/
+/dist/
+/release/
+
+# Secrets and signing material
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
