@@ -1,0 +1,49 @@
+/* Accounting, reports and the activity log. */
+
+/* Report: filters, a table that scrolls inside its own frame, notes */
+.report { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.report__table { flex: 1; min-height: 160px; display: flex; flex-direction: column; }
+.report__table > .table-wrap { flex: 0 1 auto; }
+.report__notes { font-size: var(--fs-caption); color: var(--text-muted); }
+.filter-pick { width: 200px; }
+/* Columns take the width of their content. A report with many columns scrolls sideways in its frame. */
+.table--report { table-layout: auto; }
+.table--report th { white-space: nowrap; }
+.table--report td { white-space: nowrap; max-width: 220px; }
+/* The booking or month stays in view while the amounts scroll. */
+.table--report tr > td:first-child { position: sticky; left: 0; z-index: 1; }
+.table--report tbody tr:not(.table__summary, :hover) > td:first-child { background: var(--surface); }
+.table--report tbody tr:hover > td:first-child { background: var(--surface-hover); }
+.table--report thead tr > th:first-child { left: 0; z-index: calc(var(--z-sticky) + 1); }
+.table--report tfoot tr > td:first-child { z-index: 2; }
+.table--report .col-text { min-width: 72px; }
+
+/* Reports: the list on the left, the report on the right */
+.reports { flex: 1; min-height: 0; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--sp-4); }
+.reports__list { align-self: start; max-height: 100%; overflow: auto; padding: var(--sp-1); display: flex; flex-direction: column; }
+.reports__item { min-height: 36px; padding: var(--sp-1) var(--sp-3); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text); text-align: left; line-height: var(--lh-tight); cursor: pointer; }
+.reports__item:hover { background: var(--surface-hover); }
+.reports__item[aria-selected="true"] { background: var(--accent-tint); color: var(--accent-text); font-weight: var(--fw-strong); }
+.reports__pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.reports__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
+.reports__title h2 { font-size: var(--fs-section); font-weight: var(--fw-strong); }
+
+/* Monthly summary */
+.accounting .banner__body { max-width: none; }
+.statements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+.statement { width: 100%; border-collapse: collapse; }
+.statement th { padding: var(--sp-2) 0; text-align: left; font-weight: var(--fw-regular); }
+.statement small { display: block; font-size: var(--fs-caption); font-weight: var(--fw-regular); color: var(--text-muted); }
+.statement td { padding: var(--sp-2) 0 var(--sp-2) var(--sp-4); text-align: right; vertical-align: top; white-space: nowrap; }
+.statement tr + tr > * { border-top: var(--border); }
+.statement__result > *, .statement__result th { border-top: 1px solid var(--line-strong); font-weight: var(--fw-strong); }
+
+/* Activity log */
+.activity__sentence { font-size: var(--fs-section); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.activity__changes thead th { height: 32px; }
+.activity__changes th, .activity__changes td { white-space: pre-line; overflow-wrap: anywhere; vertical-align: top; }
+.activity__changes tbody th { font-weight: var(--fw-regular); background: transparent; border-bottom: var(--border); padding-block: var(--sp-2); height: auto; }
+
+@media (max-width: 1179px) {
+  .reports { grid-template-columns: 180px minmax(0, 1fr); }
+}

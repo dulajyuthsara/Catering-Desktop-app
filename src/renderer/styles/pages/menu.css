@@ -1,0 +1,29 @@
+/* Food menu and menu costing. Tokens only. */
+
+/* "Manage categories" dialog */
+.category-tools { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-3); }
+.category-list { border-top: var(--border); }
+.category-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px 84px auto; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: var(--border); }
+.category-row__count { font-size: var(--fs-caption); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.category-row__actions { display: flex; gap: var(--sp-1); justify-content: flex-end; }
+
+/* The menu item name is a button, not a link: it opens the edit dialog. Left aligned, underlined on hover only. */
+.table .link-button.row-link { text-align: left; text-decoration: none; font: inherit; max-width: 100%; }
+.table .link-button.row-link:hover .name-pair__en { text-decoration: underline; }
+
+/* Menu costing */
+.costing-note { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-caption); }
+.cost-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); width: 100%; }
+.cost-cell .field { margin: 0; width: 150px; }
+.cost-edit { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-1); }
+
+.plate-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-5); align-items: start; }
+@media (max-width: 1199px) { .plate-layout { grid-template-columns: 1fr; } }
+.plate-lines { display: flex; flex-direction: column; border-top: var(--border); margin-top: var(--sp-3); }
+.plate-line { display: grid; grid-template-columns: minmax(0, 1fr) 150px 32px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: var(--border); }
+.plate-results .dl { grid-template-columns: 1fr auto; }
+.plate-results .dl dd { text-align: right; font-variant-numeric: tabular-nums; }
+.plate-results h3 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-caption); color: var(--text-muted); font-weight: var(--fw-strong); }
+.estimate-tag { font-size: var(--fs-caption); color: var(--text-muted); margin-left: var(--sp-2); font-weight: var(--fw-regular); }
+.plate-results .costing-note { margin-top: var(--sp-4); }
+.plate-saved { display: flex; flex-direction: column; gap: var(--sp-2); }

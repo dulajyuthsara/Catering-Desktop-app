@@ -1,0 +1,7 @@
+/* Rental items pages. Other page groups add their own file here and link it in index.html. */
+.items-table .col-code { width: 96px; }
+.items-table .col-status { width: 170px; }
+.stock-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--sp-3); }
+.adjust-now { display: flex; gap: var(--sp-5); flex-wrap: wrap; padding: var(--sp-3); background: var(--surface-hover); border-radius: var(--radius-control); }
+.adjust-now span { display: flex; flex-direction: column; font-size: var(--fs-caption); color: var(--text-muted); }
+.adjust-now strong { font-size: var(--fs-section); color: var(--text); font-variant-numeric: tabular-nums; }

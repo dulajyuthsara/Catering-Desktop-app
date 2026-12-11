@@ -1,0 +1,34 @@
+/* Backup and restore, settings. Tokens only. */
+
+/* Backup status */
+.status-panel { display: flex; gap: var(--sp-4); align-items: flex-start; }
+.status-panel__icon { color: var(--emerald); flex: none; }
+.status-sentence { font-size: var(--fs-title); font-weight: var(--fw-strong); margin: 0; }
+.result-list { margin: var(--sp-2) 0 0; padding-left: var(--sp-4); }
+.result-list li { margin-bottom: var(--sp-1); }
+.backup-page .dl { grid-template-columns: 160px 1fr; }
+
+/* Restore dialog: steps on the left, one pane at a time */
+.restore-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--sp-5); min-height: 340px; }
+.restore-pane { display: flex; flex-direction: column; gap: var(--sp-3); }
+.restore-pane[hidden] { display: none; }
+.restore-actions { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.restore-actions .spacer { flex: 1; }
+.backup-choices { display: flex; flex-direction: column; gap: var(--sp-2); max-height: 220px; overflow-y: auto; border: var(--border); border-radius: var(--radius-control); padding: var(--sp-2) var(--sp-3); }
+.restore-pane pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-caption); }
+
+/* Settings: tabs on the left, one form at most 720px wide */
+.settings-layout { display: grid; grid-template-columns: 200px minmax(0, 720px); gap: var(--sp-6); align-items: start; }
+.settings-nav { position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.settings-nav a { display: block; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-control); color: var(--text); text-decoration: none; }
+.settings-nav a:hover { background: var(--surface-hover); }
+.settings-nav a[aria-current="page"] { background: var(--accent-tint); color: var(--accent-text); font-weight: var(--fw-strong); }
+.settings-form { display: flex; flex-direction: column; gap: var(--sp-4); padding-bottom: var(--sp-6); }
+.settings-actions { position: sticky; bottom: 0; display: flex; gap: var(--sp-2); padding: var(--sp-3) 0; border-top: var(--border); background: var(--canvas); }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; border-bottom: var(--border); }
+.setting-row__value { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.logo-row { display: flex; align-items: center; gap: var(--sp-4); }
+.logo-row img { width: 64px; height: 64px; object-fit: contain; border: var(--border); border-radius: var(--radius-control); }
+.staff-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: var(--border); }
+.recovery-code { font-family: var(--font-ui); font-size: var(--fs-title); letter-spacing: 0.08em; font-weight: var(--fw-strong); padding: var(--sp-3); background: var(--surface-hover); border-radius: var(--radius-control); overflow-wrap: anywhere; user-select: all; }
+@media (max-width: 1099px) { .settings-layout { grid-template-columns: 1fr; } .settings-nav { flex-direction: row; flex-wrap: wrap; } }

@@ -1,0 +1,39 @@
+/* Send out, collect back, missing and damaged. */
+
+/* The page of one trip: facts, who and when, lines, a bar with the save button that stays in view */
+.sheet-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: var(--border); border-radius: var(--radius-panel); overflow: hidden; }
+.sheet-fact { display: flex; flex-direction: column; min-width: 0; background: var(--surface); padding: var(--sp-2) var(--sp-4); }
+.sheet-fact span { font-size: var(--fs-caption); color: var(--text-muted); }
+.sheet-fact strong { overflow-wrap: anywhere; }
+.sheet-form { display: flex; flex-direction: column; gap: var(--sp-3); }
+.sheet-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-3) var(--sp-4); align-items: start; }
+.sheet-head > .field[hidden] { display: none; }
+.sheet-notes, .sheet-final { grid-column: 1 / -1; }
+.sheet-notes textarea { min-height: 64px; }
+.sheet-final { display: flex; flex-direction: column; gap: var(--sp-2); }
+.sheet-deadline { max-width: 260px; }
+.sheet-tools { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.sheet-table th { white-space: normal; vertical-align: bottom; }
+.sheet-table td { vertical-align: top; }
+.sheet-table td.num, .sheet-table th.num { width: 92px; }
+.sheet-table .field { max-width: 120px; }
+.sheet-table .field__error { max-width: 340px; }
+.sheet-table td:last-child .field__error { max-width: 220px; }
+.sheet-table tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--line-strong); }
+.sheet-table--return td.num, .sheet-table--return th.num { width: 84px; }
+.sheet-foot {
+  position: sticky; bottom: calc(var(--content-pad) * -1); z-index: 2; display: flex; align-items: center; gap: var(--sp-2);
+  margin: 0 calc(var(--content-pad) * -1) calc(var(--content-pad) * -1); padding: var(--sp-3) var(--content-pad);
+  background: var(--canvas); border-top: var(--border);
+}
+.sheet-trips { background: var(--surface); border: var(--border); border-radius: var(--radius-panel); }
+.sheet-trips summary { cursor: pointer; padding: var(--sp-3) var(--sp-4); font-weight: var(--fw-strong); }
+.sheet-trips[open] summary { border-bottom: var(--border); }
+.is-warn { color: var(--warning-text); font-weight: var(--fw-strong); }
+.charge-line { font-size: var(--fs-section); }
+.notice-slot:empty { display: none; }
+.notice-slot { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+/* The content area is a column that may shrink its children: these keep their own height */
+.content > .sheet-facts, .content > .sheet-form, .content > .sheet-trips, .content > .banner, .content > .notice-slot { flex: none; }
+.sheet-notes textarea { min-height: 0; height: var(--control-h); resize: vertical; }

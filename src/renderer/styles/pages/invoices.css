@@ -1,0 +1,9 @@
+/* Invoices: list, detail with the document, preview before issuing. */
+
+/* Preview and one invoice: a tool column and the document */
+.preview-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-4); align-items: stretch; }
+.preview-tools { align-content: start; min-width: 0; }
+.doc-canvas { min-height: 420px; height: 100%; background: var(--surface-hover); border: var(--border); border-radius: var(--radius-panel); overflow: hidden; display: flex; flex-direction: column; }
+.doc-frame { flex: 1; width: 100%; border: 0; background: transparent; min-height: 420px; }
+.doc-in-dialog .doc-canvas { height: 60vh; }
+@media (max-width: 1179px) { .preview-cols { grid-template-columns: minmax(0, 1fr); } .doc-canvas { height: 70vh; } }
