@@ -1,9 +1,10 @@
 import path from 'node:path';
 import { AppError } from '../domain/errors.js';
+import { readGoogleClient } from '../drive/google.js';
 import { createPrinting } from './printing.js';
 
 /** What the runtime needs from Electron. The tests use a small stand-in with the same names. */
-export function createHost({ electron: { app, dialog, Notification, shell }, windows, documents, closeFlow, restartPage, logger }) {
+export function createHost({ electron: { app, dialog, Notification, safeStorage, session, shell }, windows, documents, closeFlow, restartPage, logger }) {
   const printing = createPrinting({ windows, documents, logger });
   /** Windows forgets the click handler of a notification that nobody refers to. */
   const notifications = new Set();
@@ -63,6 +64,26 @@ export function createHost({ electron: { app, dialog, Notification, shell }, win
       notification.show();
       return true;
     },
+
+    /**
+     * The only way to the internet, and only for Google Drive (ADR 0012). Its own session without a store
+     * keeps the page cut off: the rules of the window's session still refuse every other address.
+     */
+    google: {
+      client: () => readGoogleClient(path.join(app.getAppPath(), 'google-oauth.json')),
+      fetch: (url, options) => session.fromPartition('google-drive').fetch(url, options),
+      async openBrowser(url) {
+        if (new URL(url).origin !== 'https://accounts.google.com') throw new Error('Only the sign-in page of Google may be opened');
+        await shell.openExternal(url);
+      },
+      /** Encrypted by Windows for the Windows account that is signed in. */
+      vault: {
+        available: () => safeStorage.isEncryptionAvailable(),
+        hide: (text) => safeStorage.encryptString(text).toString('base64'),
+        show: (text) => safeStorage.decryptString(Buffer.from(text, 'base64')),
+      },
+    },
+    focus: windows.focusMain,
 
     setUnsaved: closeFlow.setUnsaved,
     allowClose: closeFlow.allowClose,

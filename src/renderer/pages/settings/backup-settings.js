@@ -1,6 +1,7 @@
 /**
  * Backup settings (SCREENS 23, Q28, PC-16, PC-17). The folder is chosen in a Windows window by the main process, which
  * also checks it can be written to. S-08: the program knows a copy reached the folder, not what happens to it afterwards.
+ * Google Drive is different: Google itself confirms the copy (google-drive.js).
  */
 import { formatTime } from '/shared/dates.js';
 import { button, setBusy } from '../../components/buttons.js';
@@ -9,12 +10,13 @@ import { quantityField, selectField } from '../../components/fields.js';
 import { toast } from '../../components/toast.js';
 import { api } from '../../lib/api.js';
 import { h } from '../../lib/dom.js';
+import { buildGoogleDrive } from './google-drive.js';
 import { sectionForm, settingRow } from './shared.js';
 
 const TIMES = ['06:00', '12:00', '15:00', '17:00', '18:00', '20:00', '22:00'];
 const number = (name, label, value, min, max, unit, hint) => quantityField({ name, label, value, min, max, unit, hint, maxMessage: `Enter ${max} or fewer.`, required: `${label} is missing.` });
 
-export function buildBackupSettings(ctx, data, { reload, notices }) {
+export async function buildBackupSettings(ctx, data, { reload, notices }) {
   const { backup } = data;
   const times = TIMES.includes(backup.dailyTime) ? TIMES : [...TIMES, backup.dailyTime].sort();
   const fields = {
@@ -37,11 +39,14 @@ export function buildBackupSettings(ctx, data, { reload, notices }) {
     try { await api.backup.clearSyncedFolder(); toast('Backups are no longer copied to a folder.'); await reload(); } catch (error) { notices.refused(error, 'The folder was not changed.'); }
   } }) : null;
 
+  const drive = await buildGoogleDrive(ctx, { notices });
+
   return sectionForm(ctx, {
     title: 'Backup', fields,
     layout: h('div', { class: 'stack' },
-      settingRow('Backup folder', backup.syncedFolder || 'Not set. Backups are only on this computer.', choose, stop),
-      h('p', { class: 'form-note' }, 'Choose the folder that your OneDrive or Google Drive app watches. The program copies each backup into it and checks the copy. It cannot see what the Drive app does afterwards.'),
+      drive,
+      settingRow('Backup folder', backup.syncedFolder || 'Not set', choose, stop),
+      h('p', { class: 'form-note' }, 'One more copy, for example on a USB drive or in a folder that your OneDrive app watches. The program checks the copy in the folder. It cannot see what another app does with it afterwards.'),
       h('div', { class: 'form-grid' }, fields.dailyTime.el, h('span'), fields.quietMinutes.el, fields.maxDelayMinutes.el,
         fields.keepRecent.el, fields.keepDaily.el, fields.keepWeekly.el, fields.keepMonthly.el),
       h('p', null, h('a', { href: '#/backup' }, 'Open Backup & restore to back up now'))),

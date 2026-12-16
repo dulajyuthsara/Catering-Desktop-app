@@ -42,6 +42,11 @@ node_modules/
 /release/
 
 # Secrets and signing material
+# Names the program to Google (docs/handover/GOOGLE_DRIVE_SETUP.md). Goes into the installer, never into Git
+/google-oauth.json
+client_secret*.json
+# The connection of one computer to its Google Drive
+google-drive.json
 .env
 .env.*
 *.pfx

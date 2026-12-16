@@ -61,6 +61,9 @@ export async function mountBackup(ctx) {
     return row.copy.status === 'success' ? `Copied at ${when(row.copy.finishedAt)}` : h('span', { class: 'truncate', title: row.copy.message }, `Not copied: ${row.copy.message}`);
   };
 
+  const driveText = ({ email, lastSuccess }) => (lastSuccess
+    ? `Saved in the Google Drive of ${email} at ${when(lastSuccess.finishedAt)} and checked.` : `Nothing has been saved in the Google Drive of ${email} yet.`);
+
   function paintStatus(status) {
     hasFolder = status.synced !== null;
     const last = status.local.lastSuccess;
@@ -71,17 +74,19 @@ export async function mountBackup(ctx) {
         : h('p', { class: 'status-sentence' }, 'There is no good backup yet.'),
       status.synced
         ? h('p', null, copiedAt ? `Copied to the folder ${status.synced.folder} at ${when(copiedAt.finishedAt)}.` : `Nothing has been copied to the folder ${status.synced.folder} yet.`)
-        : h('p', null, 'No second folder is chosen. Backups are only on this computer.'),
+        : status.drive?.connected ? null : h('p', null, 'No second place is chosen. Backups are only on this computer.'),
+      status.drive?.connected ? h('p', null, driveText(status.drive)) : null,
       ...(status.synced ? [h('p', { class: 'is-muted' }, S08_NOTE)] : []),
-    ];
+    ].filter(Boolean);
     statusHost.replaceChildren(
-      ...(problem ? [banner({ tone: problem.level === 'danger' ? 'danger' : 'warning', text: problem.message, action: status.synced ? undefined : { label: 'Choose folder', onClick: () => ctx.navigate('/settings?tab=backup') } })] : []),
+      ...(problem ? [banner({ tone: problem.level === 'danger' ? 'danger' : 'warning', text: problem.message, action: status.synced && !problem.code.startsWith('GOOGLE_') ? undefined : { label: 'Open backup settings', onClick: () => ctx.navigate('/settings?tab=backup') } })] : []),
       ...(status.running ? [banner({ tone: 'info', text: 'A backup is being made now.' })] : []),
       panel({
         body: h('div', { class: 'status-panel' }, h('span', { class: 'status-panel__icon' }, icon(problem?.level === 'danger' ? 'circle-alert' : 'shield-check', { size: 28 })), h('div', { class: 'stack stack--tight' }, ...lines)),
       }),
       definitionList([
         ['Daily backup', `At ${formatTime(status.dailyTime)}, if anything changed since the last backup`],
+        ['Google Drive', status.drive?.connected ? status.drive.email : null],
         ['Backup folder', status.synced?.folder ?? null],
       ]),
       h('p', null, h('a', { href: '#/settings?tab=backup' }, 'Change backup settings')));

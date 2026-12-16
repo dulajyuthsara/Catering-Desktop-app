@@ -82,6 +82,7 @@ export function pathsIn(folder) {
     databaseFile: path.join(folder, 'business.db'),
     markerFile: path.join(folder, 'installation.json'),
     lockFile: path.join(folder, 'instance.lock.db'),
+    driveFile: path.join(folder, 'google-drive.json'),
     backupsDir: path.join(folder, 'backups'),
     logsDir: path.join(folder, 'logs'),
     tempDir: path.join(folder, 'temp'),

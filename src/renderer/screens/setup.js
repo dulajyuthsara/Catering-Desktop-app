@@ -127,7 +127,7 @@ export function renderSetup(root, { onDone }) {
       terms.el, h('div', null, useBackup)],
     staff: () => [h('p', { class: 'form-note' }, 'These names appear in the list at the bottom of the left menu. They show who recorded each action. They are labels, not passwords.'),
       h('div', { class: 'name-add' }, staffInput.el, button({ label: 'Add name', onClick: addName })), staffList],
-    backup: () => [h('p', { class: 'form-note' }, 'Choose a folder that your OneDrive or Google Drive app keeps in step with the internet. This app copies backup files into the folder. It cannot tell whether they have reached the internet.'),
+    backup: () => [h('p', { class: 'form-note' }, 'Choose a folder that your OneDrive or Google Drive app keeps in step with the internet. This app copies backup files into the folder. It cannot tell whether they have reached the internet. To save backups straight into your Google Drive, tick Do this later and connect it in Settings after the setup.'),
       h('div', { class: 'field' }, h('span', { class: 'field__label' }, 'Backup folder'), h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, folderPath, folderButton)),
       folderStatus, laterBox.el, folderError],
     prefs: () => [remind.el, remindAt.el, notify.el,

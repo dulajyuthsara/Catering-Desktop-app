@@ -26,7 +26,7 @@ export { readMarker, writeMarker } from './marker.js';
 const TICK_MS = 30_000;
 const COPY_RETRY_MINUTES = 15;
 
-/** S-08: these say what was verified here. Nobody in this program knows what reached the internet. */
+/** S-08: these say what was verified here. Only `drive` knows what reached the internet, because Google confirms it. */
 const SAVED = {
   local: 'Saved on this computer and checked.',
   synced_folder: 'Copied to the backup folder and checked.',
@@ -37,9 +37,11 @@ const MISMATCH_WARNING = 'Some totals in the records do not agree with each othe
 /**
  * Makes, verifies, copies and schedules backups of the open records (Q28). One backup runs
  * at a time. A failure is reported and recorded, and never stops business work.
+ *
+ * @param {object|null} [drive] the client's Google Drive (drive/index.js). It keeps its own results.
  */
 export function createBackupManager({
-  db, context, services, paths, appVersion, logger, onChanged = () => {}, work = background, timers = { setInterval, clearInterval },
+  db, context, services, paths, appVersion, logger, drive = null, onChanged = () => {}, work = background, timers = { setInterval, clearInterval },
 }) {
   const book = createLogbook(context);
   const rules = () => services.settings.section('backup');
@@ -158,6 +160,10 @@ export function createBackupManager({
         const results = [];
         // One after the other, the safest first. A failure never stops the next one.
         for (const destination of destinations) results.push(await deliver(destination, job));
+        if (job.packed && drive?.status().connected) {
+          const name = results[0].ok ? results[0].name : job.name;
+          results.push(await drive.send({ source: job.archive, name, sha256: job.packed.sha256, rules: rules() }));
+        }
         return settle(job, instant, results);
       } finally {
         if (folder) await removeWorkFolder(folder, logger);
@@ -281,6 +287,23 @@ export function createBackupManager({
     });
   }
 
+  /** The newest backup of these records, if it is still on this computer. A safety copy holds older records. */
+  function newestLocal() {
+    const local = book.lastSuccess('local', paths.backupsDir);
+    if (!local || local.triggerType.startsWith('pre_')) return null;
+    const source = path.join(paths.backupsDir, local.backupName);
+    return existsSync(source) ? { source, name: local.backupName, sha256: local.sha256, trigger: local.triggerType } : null;
+  }
+
+  /** After the internet was away, or the program closed before the copy was finished. */
+  function sendMissed({ trigger, ...backup }) {
+    onlyCopying = true;
+    return begin(async () => {
+      const result = await drive.send({ ...backup, rules: rules() });
+      return { ok: result.ok, trigger, name: backup.name, createdAt: null, destinations: [result], message: result.message };
+    });
+  }
+
   // ---- Schedule --------------------------------------------------------------------------
 
   function tick() {
@@ -291,7 +314,11 @@ export function createBackupManager({
       const missed = trigger ? null : missedCopy(now);
       if (trigger) makeBackup(trigger);
       else if (missed) retryCopy(missed);
-      else announceAttention();
+      else {
+        const newest = drive?.status().connected ? newestLocal() : null;
+        if (newest && drive.isDue(newest.sha256, now)) sendMissed(newest);
+        else announceAttention();
+      }
     } catch (error) {
       logger.error('The backup schedule was interrupted', { code: error.code, stack: error.stack });
     }
@@ -329,16 +356,17 @@ export function createBackupManager({
     if (waiting && isOlderThanDay(local.lastSuccess.finishedAt, now)) {
       return danger('BACKUP_OLD', `There are new records, but no backup in the last 24 hours. ${lastGoodBackup()}`);
     }
-    if (!synced) {
-      return warning('NO_SECOND_COPY', 'Backups are only on this computer. If it is stolen or breaks, they are lost with it. Choose a backup folder in Settings.');
+    if (!synced && !drive?.status().connected) {
+      return warning('NO_SECOND_COPY', 'Backups are only on this computer. If it is stolen or breaks, they are lost with it. Connect Google Drive or choose a backup folder in Settings.');
     }
-    if (synced.failing) return warning('COPY_FAILED', `${synced.lastFailure.message} The backup on this computer is safe. The program tries again by itself.`);
-    return null;
+    if (synced?.failing) return warning('COPY_FAILED', `${synced.lastFailure.message} The backup on this computer is safe. The program tries again by itself.`);
+    return drive?.attention(now) ?? null;
   }
 
   const manager = {
     start() {
       if (timer) return;
+      drive?.start();
       const now = context.now();
       waiting ??= findWaiting();
       rememberInvoice();
@@ -353,6 +381,7 @@ export function createBackupManager({
     async stop() {
       if (timer) timers.clearInterval(timer);
       timer = null;
+      drive?.stop();
       while (running) await running;
       if (waiting) await makeBackup('shutdown');
     },
@@ -382,6 +411,7 @@ export function createBackupManager({
         dailyTime,
         local,
         synced,
+        drive: drive?.status() ?? null,
         attention: findAttention(local, synced, context.now()),
       };
     },
@@ -409,12 +439,33 @@ export function createBackupManager({
       return manager.status();
     },
 
+    /** Connects, and makes a backup at once, so staff see that it works. Null when staff cancelled. */
+    async connectDrive({ email }) {
+      context.requireOperator();
+      if (!drive) throw new AppError('DRIVE_NOT_PREPARED', 'This copy of the program is not prepared for Google Drive. Contact TriVista Labs.');
+      const account = await drive.connect({ email });
+      if (!account || !db.open) return null;
+      noteDrive(`Connected Google Drive for backups (${account})`);
+      return manager.run('manual');
+    },
+    cancelDrive: () => drive?.cancel(),
+    async disconnectDrive() {
+      context.requireOperator();
+      await drive?.disconnect();
+      if (db.open) noteDrive('Disconnected Google Drive from the backups');
+      return manager.status();
+    },
+
     /** The same totals that every backup carries, so a restore can be compared like with like. */
     currentFigures: () => keyFigures(db),
     inspect: (file) => inspectBackup(file, { tempDir: paths.tempDir, logger, work }),
     remember: (file) => catalog.addFile(file),
     resolve: (token) => catalog.resolve(token),
   };
+
+  function noteDrive(summary) {
+    context.write(() => context.audit({ action: 'settings.changed', entityType: 'settings', entityRef: 'backup', summary }));
+  }
 
   function requireUsable(folder) {
     const { ok, message } = manager.checkFolder(folder);

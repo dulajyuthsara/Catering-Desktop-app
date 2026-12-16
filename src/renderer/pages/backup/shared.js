@@ -1,6 +1,7 @@
 /**
  * Words and small helpers for the backup page. S-08: the program only knows that a copy reached a folder. It never says
  * "synced", "uploaded" or "in the cloud", because what the Drive or OneDrive app does afterwards is not visible here.
+ * A connected Google Drive is the exception: Google returns the checksum of what it stored.
  */
 import { formatTimestamp } from '../../lib/format.js';
 import { h } from '../../lib/dom.js';
@@ -11,7 +12,7 @@ export const KIND = {
 };
 
 /** Where one result went, in staff words. */
-export const PLACE = { local: 'This computer', synced_folder: 'Backup folder', chosen_folder: 'The folder you chose' };
+export const PLACE = { local: 'This computer', synced_folder: 'Backup folder', chosen_folder: 'The folder you chose', google_drive: 'Google Drive' };
 
 export const S08_NOTE = 'If your OneDrive or Google Drive app watches that folder, it copies the files to the internet when it is connected. This program cannot see whether that has finished.';
 

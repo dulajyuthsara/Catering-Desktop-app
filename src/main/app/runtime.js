@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import os from 'node:os';
 import { createContext } from '../context.js';
 import { AppError } from '../domain/errors.js';
+import { createDriveBackup } from '../drive/index.js';
 import { buildRegistry } from '../ipc/index.js';
 import { buildRecoveryRegistry } from '../ipc/recovery.ipc.js';
 import { createServices } from '../services/index.js';
@@ -58,8 +59,11 @@ export function createRuntime({ argv, env, appVersion, host, engine, logger, doc
     };
     const context = createContext({ db, clock, workstation: os.hostname(), onCommitted: afterCommit });
     const services = createServices(context);
+    const backupChanged = () => host.send('backup-changed');
+    const drive = host.google
+      ? createDriveBackup({ ...host.google, file: paths.driveFile, clock, logger, onChanged: backupChanged }) : null;
     const backup = engine.createBackupManager({
-      db, context, services, paths, appVersion, logger, onChanged: () => host.send('backup-changed'),
+      db, context, services, paths, appVersion, logger, drive, onChanged: backupChanged,
     });
     services.backup = backup;
     services.desktop = createDesktop({ context, services, paths, appVersion, host, documents, logger, restore: runtime.restore });

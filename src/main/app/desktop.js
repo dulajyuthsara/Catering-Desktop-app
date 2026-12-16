@@ -188,6 +188,14 @@ export function createDesktop({ context, services, paths, appVersion, host, docu
 
     pickFolder: ({ title }) => host.pickFolder({ title }),
     pickBackupFile: () => host.pickBackupFile(),
+    /** The browser is in front when Google has answered, so the program comes back to the front. */
+    async connectDrive(input) {
+      try {
+        return await services.backup.connectDrive(input);
+      } finally {
+        host.focus();
+      }
+    },
     openBackupFolder: () => host.openFolder(paths.backupsDir),
 
     /** The page starts again afterwards, because every record on it may be different. */

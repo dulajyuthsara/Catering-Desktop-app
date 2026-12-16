@@ -8,6 +8,11 @@
 .result-list li { margin-bottom: var(--sp-1); }
 .backup-page .dl { grid-template-columns: 160px 1fr; }
 
+/* Google Drive: the address and its button on one line */
+.drive-connect { display: flex; gap: var(--sp-3); align-items: flex-start; flex-wrap: wrap; }
+.drive-connect .field { flex: 1 1 280px; }
+.drive-connect .btn { margin-top: 24px; } /* below the label, beside the box, also when a message shows */
+
 /* Restore dialog: steps on the left, one pane at a time */
 .restore-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--sp-5); min-height: 340px; }
 .restore-pane { display: flex; flex-direction: column; gap: var(--sp-3); }
