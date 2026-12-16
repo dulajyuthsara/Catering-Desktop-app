@@ -46,7 +46,7 @@ export function makeDataFolder(t) {
  * The records, the settings and the backup manager, wired like app/runtime.js, with a clock
  * and a timer that the test moves by hand. Only synthetic data in temporary folders.
  */
-export function createOffice(t, { today = '2026-12-01', time = '10:00', folder = makeDataFolder(t), work, desktop = {}, setUp = true } = {}) {
+export function createOffice(t, { today = '2026-12-01', time = '10:00', folder = makeDataFolder(t), work, desktop = {}, setUp = true, drive = () => null } = {}) {
   const paths = pathsIn(folder);
   const log = [];
   const logger = Object.fromEntries(['info', 'warn', 'error'].map((level) => [level, (message, data) => log.push({ level, message, data })]));
@@ -60,6 +60,7 @@ export function createOffice(t, { today = '2026-12-01', time = '10:00', folder =
       const services = { settings: createSettingsService(context), desktop };
       office.manager = createBackupManager({
         db, context, services, paths, appVersion: '1.0.0', logger, work,
+        drive: drive({ folder, logger, clock: () => office.clock }),
         onChanged: () => { office.announcements += 1; },
         timers: { setInterval: (tick) => { office.ticks = tick; return tick; }, clearInterval: () => { office.ticks = null; } },
       });
