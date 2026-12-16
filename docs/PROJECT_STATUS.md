@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-11 (Asia/Colombo)
+Last updated: 2026-12-16 (Asia/Colombo)
 
 ## Current phase
 
@@ -8,6 +8,7 @@ Handover preparation. Every module and every screen is built. On 2026-12-11 the 
 
 ## Next recommended action
 
+0. **Google Drive (new, 2026-12-16):** the project owner registers the program at Google and puts `google-oauth.json` in the project folder (`docs/handover/GOOGLE_DRIVE_SETUP.md`), tests with a test Gmail (M-15), then builds a new installer. The installer of 2026-12-11 has no Google Drive.
 1. Project owner: agree question 12 (delivery date, training dates, price for the added features) with the client, collect the client's lists and files (Part B table of `docs/CLIENT_CONFIRMATIONS.md`: items, quantities, prices, replacement prices, low-stock numbers, menu, logo, business details, a sample bill), and add the support hours and response times to `docs/handover/HANDOVER_REPORT.md`.
 2. Code signing: decided "later" by the project owner (2026-12-11). Until then Windows shows an unknown-publisher warning at install (M-14).
 3. On a clean Windows 11 computer (not possible here): M-01, M-02, M-14 (signing warning); M-11 (second Windows account) only if an account is added, because PC-25 says one shared account in `docs/TEST_PLAN.md`, and the self-test of the installed program (`docs/user/INSTALLATION_GUIDE.md` section 6).
@@ -175,6 +176,14 @@ Development data: `npm run seed:dev` fills an empty `.dev-data` with one invente
 - Requirements review P8-RQ (2026-12-09): 19 of 31 answers met, 6 partly met (Q12 notification on a real Windows, Q16 content, Q17 Sinhala seen by a reader, Q21 now fixed, Q26 installer, Q28 real cloud folder), 5 waiting for the client, 1 not applicable. No built behaviour overrules a client answer after the Q21 fix. Project Description section 3 (seven features) was then checked against the private copy, which stays out of the repository: all seven are built (item categories with quantities and prices, the bill as print or PDF, rental dates, due-today and overdue alerts, unique invoice numbers, owned / out / available stock, accounting with monthly income, costs, profit and unpaid balances). Its "charge follows the period" wording is overruled by Q1 (one price per event). Its handover items (training, the client's logo and details on the bill, a first backup with a tested restore, a short user guide) are in the handover step below.
 
 ## Latest test results
+
+2026-12-16, after the Google Drive connection (PC-16, ADR 0012; no schema change), uncommitted working tree on `main`, run by the lead:
+
+- `npm test`: **508 of 508** (17 new in `google-drive.test.js`, one of them a restore from the Drive copy).
+- `npm run test:e2e`: **67 of 67**, 1.6 min (3 new in `google-drive.spec.js`).
+- `npx eslint .`: clean.
+- The real Google servers, reached through the program's own network session with an invalid client ID, refused every call as expected. **A real account was not tested** (M-15).
+- No new installer and no independent review of this change yet.
 
 2026-12-11 late morning, after the client's answers (PC-20, PC-27, PC-29, PC-32, KI-05; schema version 5) and the P10-R2 fixes, the final uncommitted working tree on `main`, Windows 11, run by the lead one at a time.
 

@@ -102,18 +102,38 @@ A backup file is named like `lakshitha-backup-20261209-170000-daily.zip`: the da
 
 A backup on the same computer is lost if the computer is stolen, breaks, or catches fire. A second copy somewhere else protects you.
 
-### 4.1 What the program does and does not do
+### 4.0 Google Drive with your Gmail address
+
+This is the easiest second copy. You need the internet and your Google account.
+
+1. Open **Settings**, then **Backup**.
+2. Type your Gmail address in **Gmail address** and press **Connect Google Drive**.
+3. Google opens in your browser. Sign in with the same address and allow the access. You type the password only at Google, never in this program.
+4. Go back to the program. It says "Connected" with your address, makes a backup, and says "Saved in the Google Drive of ... and checked."
+
+From then on every new backup is saved there too, in the folder **Lakshitha Catering backups**. "Checked" means that Google confirmed it has the whole file.
+
+- Without internet, the backup on this computer is still made. The program tries the Drive again about every 15 minutes while it is open. After a whole day without a copy in the Drive you see a warning.
+- If it says "Google Drive is no longer connected", press **Disconnect** and connect again. This happens, for example, after the permission was removed at Google.
+- If the Drive is full, free some space in Google Drive, Gmail or Google Photos.
+- The program can only use its own backup files. It cannot see your other files.
+- Old backups go to the bin of the Drive by the same keep settings as on this computer.
+- **Disconnect** stops new copies. Backups already in the Drive stay.
+
+**[Check on the office computer]** with the real account. If Settings says "not prepared for Google Drive", contact TriVista Labs.
+
+### 4.1 A folder: what the program does and does not do
 
 - The program makes a finished, checked backup on this computer first. Only then does it copy that file to the second folder, and compares the copy with the original.
 - It never puts the live records in that folder.
 - If the second folder is not available (a USB drive that is unplugged, or no internet), the backup on this computer is still made. The program tries the copy again every 15 minutes or so while it is open.
-- **The program cannot see OneDrive or Google Drive.** It only puts files in the folder. If your OneDrive or Google Drive program watches that folder, that program sends the files to the internet when it is connected. The program cannot see whether that has finished. The backup page says: "If your OneDrive or Google Drive app watches that folder, it copies the files to the internet when it is connected. This program cannot see whether that has finished."
+- **The program cannot see what a OneDrive or Google Drive app does with this folder** (a Drive connected as in 4.0 is different). It only puts files in the folder. If your OneDrive or Google Drive program watches that folder, that program sends the files to the internet when it is connected. The program cannot see whether that has finished. The backup page says: "If your OneDrive or Google Drive app watches that folder, it copies the files to the internet when it is connected. This program cannot see whether that has finished."
 - To be sure the second copy arrived, look at the OneDrive or Google Drive page on another device now and then (see the checklist, section 11).
 
 ### 4.2 Choose or change the second folder
 
 1. Open **Settings**, then **Backup**.
-2. Find **Backup folder**. It says "Not set. Backups are only on this computer." Press **Choose folder** (or **Change folder**).
+2. Find **Backup folder**. It says "Not set". Press **Choose folder** (or **Change folder**).
 3. In the Windows window, choose the folder.
    - For OneDrive or Google Drive: choose a folder inside your OneDrive or Google Drive folder. Make a new folder named "Lakshitha backups" first, so the files are in one place.
    - For a USB drive: choose a folder on the USB drive. **[Check on the office computer]** with the real USB drive.
@@ -222,6 +242,7 @@ Make sure nobody else is entering anything. Then:
 Use this when the old computer is lost, broken or replaced.
 
 1. Install the program on the new computer. TriVista Labs usually does this step, following `INSTALLATION_GUIDE.md`.
+   - If the backups are in Google Drive as in section 4.0: open `https://drive.google.com`, sign in, open the folder **Lakshitha Catering backups** and download the newest file. Then go to step 3. Afterwards connect Google Drive again in Settings.
 2. Get the newest backup file onto the new computer: from the OneDrive or Google Drive folder (install and sign in to that program first), or from the USB drive. If the file is in OneDrive or Google Drive, connect to the internet and wait until the file is fully downloaded.
 3. Open the program. On the first screen, press **Use a backup from another computer**.
 4. Press **Choose a backup file...** and choose the file.

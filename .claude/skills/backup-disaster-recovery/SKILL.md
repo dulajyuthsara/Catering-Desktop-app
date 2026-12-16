@@ -13,7 +13,7 @@ Backup creation, scheduling, retention, destinations, restore, pre-migration saf
 
 ## Scope and responsibilities
 In: snapshots, verification, scheduling, destinations, retention, restore, recovery guidance.
-Out: migration content (`sqlite-database`), installer behaviour (`windows-deployment`), cloud provider APIs (not in scope).
+Out: migration content (`sqlite-database`), installer behaviour (`windows-deployment`), cloud provider APIs other than the client's own Google Drive (`src/main/drive/`, ADR 0012).
 
 ## Relevant requirements
 Q28 (every day, and updated continuously to the cloud), SR 2 (a copy a few minutes after changes, into a folder that OneDrive or Google Drive for desktop uploads), SR 4.11 (one-click backup and restore, restore tested before handover). Open: provider (PC-16), retention (PC-17), encryption (PC-26), shared Windows account (PC-25).
@@ -42,7 +42,7 @@ live database (local app data, never synced)
 
 **Destinations are independent.** A missing cloud folder never stops the local backup. Record each destination's last success and last failure.
 
-**Honest status.** Say "Copied to your OneDrive folder at 14:05. OneDrive uploads it when the internet is available." Never say "Saved to cloud" (S-08). Show a clear warning when the last good backup is over a day old.
+**Honest status.** Say "Copied to your OneDrive folder at 14:05. OneDrive uploads it when the internet is available." Never say "Saved to cloud" (S-08). Only a connected Google Drive may be called "Saved in Google Drive and checked", after Google returned the same checksum (ADR 0012). Show a clear warning when the last good backup is over a day old.
 
 **Retention.** Configurable (PC-17). Delete only files listed in the app's own manifests, only after a newer backup has been verified, and never the newest verified one.
 

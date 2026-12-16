@@ -199,7 +199,7 @@ From `docs/PROJECT_STATUS.md`, "Known issues":
 From the client's answers and `docs/ai/PROJECT_CONTEXT.md`, section 7. These are not built, by design or because they were not asked for:
 
 - One Windows computer. No second computer working on the same records, no online access, no mobile app.
-- No SMS or WhatsApp messages. No upload to OneDrive or Google Drive by the program itself. The program copies backups into a folder, and the OneDrive or Google Drive program sends them (the program cannot see whether that finished).
+- No SMS or WhatsApp messages. Backups can be saved straight into the owner's Google Drive (since 2026-12-16, ADR 0012; not yet tested with a real Google account, M-15). For OneDrive the program copies into a folder, and the OneDrive program sends the files (the program cannot see whether that finished).
 - No tax or VAT, no payroll, no double-entry or statutory accounting. The accounting pages are payments received, expenses, a cash book, a monthly summary and what customers owe, with Excel and PDF files. The program says they are not an audited profit and loss statement.
 - No costing from ingredients or recipes. Only a cost for each food item (PC-09).
 - No security deposits (Q20). No charge by the day or late fees (Q4, Q5). Expenses are not linked to events (Q24).

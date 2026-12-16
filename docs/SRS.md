@@ -27,7 +27,7 @@ A Windows desktop program for Lakshitha Catering Service. It records bookings fo
 
 ## 3. Scope
 
-In scope: everything in section 4. Cloud backup means a verified copy placed in a folder that the client's OneDrive or Google Drive program uploads (C3 in PROJECT_CONTEXT section 5).
+In scope: everything in section 4. Cloud backup means a verified copy placed in a folder that the client's OneDrive or Google Drive program uploads (C3 in PROJECT_CONTEXT section 5), or, since 2026-12-16, saved by the program in the client's own Google Drive (ADR 0012).
 
 ### Out of scope
 
@@ -196,6 +196,7 @@ Each row is a requirement. "Class" is Confirmed (the client or SR/PD says it), P
 | FR-BU-08 | Retention is a setting. Provisional start: 10 recent, 14 daily, 8 weekly, 12 monthly. The newest checked backup is never removed | Provisional | PC-17 |
 | FR-BU-09 | The live database is never in a synced folder. A missing or damaged database is reported, not replaced with an empty one. Starting empty is the last choice, typed to confirm | Confirmed | S-06, S-07 |
 | FR-BU-10 | Backups are not encrypted | Provisional | PC-26 |
+| FR-BU-11 | Staff type a Gmail address, give permission at Google in the browser, and every new backup is saved in that Google Drive. It is called saved only after Google confirmed the checksum. Without internet the backup on the computer is made and the copy follows | Confirmed | Q28, PC-16 (2026-12-16), ADR 0012 |
 
 ### 4.13 Settings, people and audit (FR-SE)
 

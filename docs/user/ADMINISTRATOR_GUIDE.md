@@ -64,7 +64,9 @@ Press **Save changes** after a change. Do not lower the keep settings without a 
 
 ### The second copy: a synced folder or a USB drive
 
-A backup on the same computer is lost if the computer is stolen or breaks. Choose one second place (PC-16 is open: the client has not said OneDrive or Google Drive).
+A backup on the same computer is lost if the computer is stolen or breaks. Choose one second place.
+
+- **Google Drive with the owner's Gmail address (recommended).** In **Settings**, **Backup**, type the address and press **Connect Google Drive**. The owner signs in at Google and allows the access. Every new backup is then saved there, and Google confirms each file. Steps: `BACKUP_AND_RESTORE.md`, section 4.0. **[Check on the office computer]** with the real account.
 
 - **A OneDrive or Google Drive folder.** In **Settings**, **Backup**, press **Choose folder** and pick a folder inside your OneDrive or Google Drive folder. The program puts a checked copy there. **The OneDrive or Google Drive program, not this program, sends it to the internet.** This program cannot see whether that finished. It says "copied to the folder", never "uploaded". Look at the OneDrive or Google Drive page on another device now and then. **[Check on the office computer]** with a real account.
 - **A USB drive.** Choose a folder on the drive in the same way, or use **Copy to another folder or USB drive** on the backup page for a one-off copy. **[Check on the office computer]** with a real USB drive.

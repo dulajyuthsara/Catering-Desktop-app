@@ -148,7 +148,9 @@ Then enter:
 
 Steps: `docs/user/BACKUP_AND_RESTORE.md`.
 
-- [ ] **Settings**, **Backup**: a **Backup folder** is chosen (OneDrive or Google Drive folder, or a folder on a USB drive) (PC-16). If none is chosen, backups stay on this computer only, and the Dashboard shows a warning.
+- [ ] The installer was built with `google-oauth.json`, and the registration at Google is **In production** (`GOOGLE_DRIVE_SETUP.md`). M-15 passed with a test Gmail.
+- [ ] **Settings**, **Backup**: the owner's Gmail is connected (the owner signs in himself), and the file is seen on `drive.google.com` (PC-16).
+- [ ] If a folder is wanted as well: a **Backup folder** is chosen (OneDrive or Google Drive folder, or a folder on a USB drive) (PC-16). If neither the Drive nor a folder is used, backups stay on this computer only, and the Dashboard shows a warning.
 - [ ] **Back up now** shows "Backup made and checked." and the second folder shows the file. **[Not yet verified with a real USB drive or synced folder.]**
 - [ ] If the second folder is OneDrive or Google Drive: the file is seen on the provider's web page from another device. The program cannot see this itself.
 - [ ] A **USB copy** is made with **Copy to another folder or USB drive**, and the drive is kept away from the computer (and from the office, if possible).

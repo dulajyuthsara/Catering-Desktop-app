@@ -47,7 +47,7 @@ Answers: record when each item is received and by whom.
 
 - **The program now:** staff choose any folder. The program copies a checked backup into it. The OneDrive or Google Drive program on the computer does the uploading. The program says "copied to the folder". It never says the file reached the internet.
 - **If different:** nothing to change for either provider. If another way is wanted, it is extra work.
-- Answer: Google Drive. Answered by the client, passed on by the project owner on 2026-12-11. Staff choose a folder inside the Google Drive folder on the computer; nothing in the program changes.  Date: 2026-12-11
+- Answer: Google Drive. Answered by the client, passed on by the project owner on 2026-12-11. Date: 2026-12-11. On 2026-12-16 the client asked to connect the program to his Google Drive with his Gmail address. Built: Settings, Backup.
 
 ### 3. How long should old backups be kept? (PC-17, Q28)
 

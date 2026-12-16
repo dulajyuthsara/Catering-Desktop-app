@@ -57,7 +57,7 @@ Paths: `svc/` is `src/main/services/`, `dom/` is `src/main/domain/`, `doc/` is `
 | S-05 | `src/main/backup/` snapshot and checks | `backup.test.js`: "making a backup (S-05)" group |
 | S-06 | `src/main/app/paths.js` | `tests/unit/app-paths.test.js`; `backup.test.js`: "BK-09: live records in a synced folder are refused" |
 | S-07 | `src/main/app/startup.js`, `recovery.js` | `app-startup.test.js`: three "(S-07)" tests; `app-runtime.test.js`: "recovery screen (S-07)" group |
-| S-08 | Backup message text in `src/main/backup/` | `backup.test.js`: "S-08: no message claims that a file reached the internet" |
+| S-08 | Backup message text in `src/main/backup/` | `backup.test.js`: "S-08: no message claims that a file reached the internet". Google Drive, confirmed by Google: `src/main/drive/index.js`, `google-drive.test.js`: "a full Drive and a copy that arrived damaged are never called saved" |
 | S-09 | `src/main/backup/restore.js` | `restore.test.js`: "restoring (S-09)" and "RS-03: interruptions" groups; `app-runtime.test.js`: "restore while working (S-09)" |
 | S-10 | `electron-builder.yml`: `deleteAppDataOnUninstall: false`; data in `%ProgramData%` | **No automated test.** Manual: TEST_PLAN M-02 |
 | S-11 | `src/shared/dates.js` | `tests/unit/shared.test.js`: "AV-18: just after midnight in Colombo is the new day..."; `activity.test.js`: "the day is the day in Colombo, not in UTC (S-11)" |

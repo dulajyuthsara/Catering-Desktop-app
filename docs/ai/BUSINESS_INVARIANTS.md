@@ -63,7 +63,7 @@ Conditions that must hold after every committed transaction, whatever the implem
 | S-05 | A backup is a consistent, integrity-checked snapshot, never a raw copy of the open database | Backup service |
 | S-06 | The live database never resides in a cloud-synchronized folder | Startup check |
 | S-07 | A missing or damaged database is reported. It is never silently replaced with an empty one | Startup |
-| S-08 | The app never states that a backup reached the cloud; it states only what it verified locally | UI text |
+| S-08 | The app never states that a backup reached the cloud unless it verified that itself: a connected Google Drive returned the checksum of the same bytes (ADR 0012). For a synced folder it states only what it verified locally | UI text |
 | S-09 | A restore validates the selected backup, takes a safety backup first, and leaves the previous database usable on failure | Restore service |
 | S-10 | Upgrade and uninstall never remove business data | Installer |
 | S-11 | Business dates are calendar dates in Asia/Colombo (`YYYY-MM-DD`). Event timestamps are UTC | Shared date module |
